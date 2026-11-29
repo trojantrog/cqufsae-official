@@ -1,0 +1,88 @@
+.ui-icon {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  vertical-align: middle;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.homepage-sponsors {
+  padding: clamp(40px, 6vw, 80px) clamp(16px, 3.75vw, 40px) clamp(48px, 7vw, 98px);
+  border-top: 1px solid #cbd5da;
+  background: #e8edef;
+  color: #122235;
+}
+
+.homepage-sponsors h2 {
+  margin: 0 0 clamp(24px, 4vw, 46px);
+  font-size: clamp(28px, 4.3vw, 54px);
+  line-height: 1.12;
+  font-weight: 700;
+}
+
+.homepage-sponsors h2, .homepage-sponsors .sponsor-wall {
+  max-width: 70rem;
+  margin-inline: auto;
+}
+
+.sponsor-wall {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 26px) clamp(12px, 2.2vw, 28px);
+  margin: 0;
+  padding: clamp(14px, 2.4vw, 30px) 0;
+  border-block: 1px solid #becad1;
+  list-style: none;
+}
+
+.sponsor-wall > li { min-width: 0; }
+
+.sponsor-item {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  min-height: 94px;
+  padding: 12px 3px;
+}
+
+.sponsor-mark {
+  display: block;
+  width: min(var(--mark-width, 90%), 182px);
+  height: clamp(var(--mark-min-height, 42px), 5vw, 67px);
+  object-fit: contain;
+}
+
+a.sponsor-item { border-radius: 4px; }
+a.sponsor-item:focus-visible { outline: 2px solid #a91527; outline-offset: 2px; background: #12223508; }
+
+@media (hover: hover) {
+  a.sponsor-item:hover { background: #12223508; }
+}
+
+@supports selector(::-webkit-scrollbar-button) {
+  :is(html, .recruitment-dock, .recruitment-dock .annotation-tray) { scrollbar-width: auto; scrollbar-color: auto; }
+  :is(html, .recruitment-dock, .recruitment-dock .annotation-tray)::-webkit-scrollbar { width: 10px; height: 8px; }
+  :is(html, .recruitment-dock, .recruitment-dock .annotation-tray)::-webkit-scrollbar-thumb {
+    border-radius: 6px;
+    background: #788891;
+  }
+  :is(html, .recruitment-dock, .recruitment-dock .annotation-tray)::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+@media (max-width: 1090px) {
+  .sponsor-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 650px) {
+  .sponsor-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sponsor-item { min-height: 76px; }
+}
